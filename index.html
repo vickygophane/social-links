@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Gophane | Software Test Engineer</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Roboto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Roboto:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Font Awesome for Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', 'Roboto', sans-serif;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #050505;
+      background-image: radial-gradient(circle at 50% 0%, rgba(255, 31, 61, 0.16), transparent 60%);
+      color: #ffffff;
+      padding: 24px 16px;
+      overflow-x: hidden;
+    }
+
+    /* Visible Coding / Hacking Background Canvas */
+    #code-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    /* Subtle Code Snippets Overlay on Sides */
+    .code-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 42%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.14);
+      padding: 24px 20px;
+      overflow: hidden;
+      white-space: pre;
+      mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.9), transparent);
+      -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.9), transparent);
+    }
+
+    .code-overlay .kw { color: rgba(255, 59, 86, 0.38); }
+    .code-overlay .fn { color: rgba(255, 210, 125, 0.3); }
+    .code-overlay .cm { color: rgba(140, 140, 140, 0.25); }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(22, 9, 11, 0.82) 0%, rgba(10, 10, 10, 0.9) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 31, 61, 0.55);
+      border-radius: 32px;
+      padding: 40px 26px 28px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow:
+        0 0 42px rgba(255, 31, 61, 0.22),
+        0 24px 54px rgba(0, 0, 0, 0.92);
+    }
+
+    /* Profile Photo Ring */
+    .avatar-wrap {
+      position: relative;
+      width: 146px;
+      height: 146px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      padding: 4px;
+      border: 3px solid #ff1f3d;
+      box-shadow:
+        0 0 26px rgba(255, 31, 61, 0.55),
+        inset 0 0 12px rgba(255, 31, 61, 0.35);
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      background: #1a1a1a;
+    }
+
+    /* Instagram Blue Verified Badge */
+    .verified-badge {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      filter: drop-shadow(0 2px 6px rgba(0, 149, 246, 0.55));
+    }
+
+    .verified-badge svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .role {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: #ff4757;
+      margin-bottom: 6px;
+      letter-spacing: 0.2px;
+    }
+
+    .subtitle {
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+      color: #b0b0b0;
+      margin-bottom: 28px;
+    }
+
+    .subtitle .dot {
+      color: #ff1f3d;
+      margin: 0 6px;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Google Search Bar Pill Shape */
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: #ffffff;
+      padding: 10px 20px 10px 10px;
+      border-radius: 9999px;
+      background: rgba(255, 31, 61, 0.08);
+      border: 1.5px solid rgba(255, 31, 61, 0.55);
+      box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.4),
+        inset 0 0 18px rgba(255, 31, 61, 0.1);
+      transition: all 0.25s ease;
+    }
+
+    .link-btn:hover {
+      background: rgba(255, 31, 61, 0.18);
+      border-color: #ff1f3d;
+      box-shadow:
+        0 0 24px rgba(255, 31, 61, 0.42),
+        inset 0 0 14px rgba(255, 31, 61, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .link-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+    }
+
+    /* Original Brand-Colored Circular Icons */
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 22px;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .icon-box.instagram {
+      background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+    }
+
+    .icon-box.whatsapp {
+      background: #25d366;
+    }
+
+    .icon-box.linkedin {
+      background: #0a66c2;
+    }
+
+    .icon-box.github {
+      background: #181717;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .link-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .link-handle {
+      font-family: 'Roboto', sans-serif;
+      font-size: 13px;
+      color: #b0b0b0;
+      margin-top: 2px;
+    }
+
+    .arrow {
+      color: #b0b0b0;
+      font-size: 15px;
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    .link-btn:hover .arrow {
+      color: #ff1f3d;
+      transform: translateX(4px);
+    }
+
+    footer {
+      font-family: 'Roboto', sans-serif;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 12px;
+      color: #8a8a8a;
+      line-height: 1.6;
+    }
+
+    footer .heart {
+      color: #ff1f3d;
+      margin-left: 3px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle Coding / Matrix Background -->
+  <canvas id="code-bg"></canvas>
+
+  <!-- Faint Automation Test Code Overlay -->
+  <div class="code-overlay" aria-hidden="true"><span class="kw">@Test</span>
+<span class="kw">public void</span> <span class="fn">verifyUserLogin</span>() {
+  WebDriver driver = <span class="kw">new</span> ChromeDriver();
+  driver.get(<span class="cm">"https://github.com/vickygophane"</span>);
+  Assert.assertTrue(isDisplayed());
+  <span class="kw">return</span> response;
+}
+
+<span class="kw">test_suite</span>(automation) {
+  <span class="kw">function</span> <span class="fn">initFramework</span>() {
+    <span class="cm">// Initialize test runner</span>
+    <span class="kw">if</span> (status == 200) {
+      result.pass();
+    }
+  }
+  <span class="kw">return</span> report;
+}
+
+<span class="kw">const</span> profile = {
+  role: <span class="cm">"Software Test Engineer"</span>,
+  status: <span class="cm">"verified"</span>
+};</div>
+
+  <div class="card">
+    <div class="avatar-wrap">
+      <!-- Upload your photo to the same folder as index.html and name it profile.jpg -->
+      <img
+        src="profile.jpg"
+        alt="Vikram Gophane"
+        class="avatar"
+        onerror="this.onerror=null; this.src='16623.jpg';"
+      />
+      <!-- Instagram-style Blue Verified Tick -->
+      <div class="verified-badge" title="Verified Profile">
+        <svg viewBox="0 0 24 24" aria-label="Verified">
+          <path
+            fill="#0095f6"
+            stroke="#0a0a0a"
+            stroke-width="1.2"
+            d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484z"
+          />
+          <path
+            fill="#ffffff"
+            d="M10.5 16.2L6.8 12.5l1.4-1.4 2.3 2.3 5.3-5.3 1.4 1.4-6.7 6.7z"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <h1>Vikram Gophane</h1>
+    <p class="role">Software Test Engineer</p>
+    <p class="subtitle">Connect with me<span class="dot">&bull;</span>Social Links</p>
+
+    <div class="links">
+      <!-- Instagram -->
+      <a
+        href="https://www.instagram.com/vicky.gophane/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="link-btn"
+      >
+        <div class="link-left">
+          <div class="icon-box instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </div>
+          <div>
+            <div class="link-title">Instagram</div>
+            <div class="link-handle">@vicky.gophane</div>
+          </div>
+        </div>
+        <i class="fa-solid fa-arrow-right arrow"></i>
+      </a>
+
+      <!-- WhatsApp -->
+      <a
+        href="https://wa.me/919637306424"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="link-btn"
+      >
+        <div class="link-left">
+          <div class="icon-box whatsapp">
+            <i class="fa-brands fa-whatsapp"></i>
+          </div>
+          <div>
+            <div class="link-title">WhatsApp</div>
+            <div class="link-handle">+91 96373 06424</div>
+          </div>
+        </div>
+        <i class="fa-solid fa-arrow-right arrow"></i>
+      </a>
+
+      <!-- LinkedIn -->
+      <a
+        href="https://www.linkedin.com/in/vikram-gophane"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="link-btn"
+      >
+        <div class="link-left">
+          <div class="icon-box linkedin">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </div>
+          <div>
+            <div class="link-title">LinkedIn</div>
+            <div class="link-handle">in/vikram-gophane</div>
+          </div>
+        </div>
+        <i class="fa-solid fa-arrow-right arrow"></i>
+      </a>
+
+      <!-- GitHub -->
+      <a
+        href="https://github.com/vickygophane"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="link-btn"
+      >
+        <div class="link-left">
+          <div class="icon-box github">
+            <i class="fa-brands fa-github"></i>
+          </div>
+          <div>
+            <div class="link-title">GitHub</div>
+            <div class="link-handle">vickygophane</div>
+          </div>
+        </div>
+        <i class="fa-solid fa-arrow-right arrow"></i>
+      </a>
+    </div>
+
+    <footer>
+      &copy; 2026 Vikram Gophane &bull; Software Test Engineer &bull; Hosted on GitHub Pages <span class="heart"><i class="fa-solid fa-heart"></i></span>
+    </footer>
+  </div>
+
+  <!-- Visible binary rain background script -->
+  <script>
+    const canvas = document.getElementById('code-bg');
+    const ctx = canvas.getContext('2d');
+
+    const chars = '01';
+    const fontSize = 15;
+    let columns = 0;
+    let drops = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      columns = Math.floor(canvas.width / fontSize);
+      drops = Array.from({ length: columns }, () => Math.random() * -80);
+    }
+
+    function draw() {
+      ctx.fillStyle = 'rgba(5, 5, 5, 0.08)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.font = fontSize + 'px "Fira Code", monospace';
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = chars[Math.floor(Math.random() * chars.length)];
+        // Visible crimson red with occasional soft gray/white highlights
+        const rand = Math.random();
+        if (rand > 0.92) {
+          ctx.fillStyle = 'rgba(255, 80, 95, 0.9)';
+        } else if (rand > 0.35) {
+          ctx.fillStyle = 'rgba(220, 20, 45, 0.55)';
+        } else {
+          ctx.fillStyle = 'rgba(130, 130, 130, 0.35)';
+        }
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.97) {
+          drops[i] = 0;
+        }
+        drops[i] += 0.7;
+      }
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    setInterval(draw, 50);
+  </script>
+</body>
+</html>
