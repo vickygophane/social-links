@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#030303" />
+  <meta name="theme-color" content="#030507" />
   <title>Vikram Gophane | Software Test Engineer</title>
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,7 +29,7 @@
     html, body {
       width: 100%;
       overflow-x: hidden;
-      background-color: #030303;
+      background-color: #030507;
     }
 
     body {
@@ -39,98 +39,101 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      color: #ffffff;
+      color: #f8fafc;
       padding:
-        max(16px, env(safe-area-inset-top))
-        max(14px, env(safe-area-inset-right))
-        max(16px, env(safe-area-inset-bottom))
-        max(14px, env(safe-area-inset-left));
+        max(22px, env(safe-area-inset-top))
+        max(18px, env(safe-area-inset-right))
+        max(22px, env(safe-area-inset-bottom))
+        max(18px, env(safe-area-inset-left));
     }
 
-    /* Full-Screen Animated Multi-Color Matrix / Code Rain */
+    /* Full-Screen Animated Matrix / Hacking Rain */
     #code-bg {
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       z-index: 0;
       pointer-events: none;
     }
 
-    /* Animated Scrolling Syntax-Highlighted Code */
+    /* Animated Scrolling Code Snippets (Visible Through the Card) */
     .scrolling-code {
       position: fixed;
       inset: 0;
       z-index: 1;
       pointer-events: none;
       overflow: hidden;
-      opacity: 0.3;
+      opacity: 0.42;
     }
 
     .code-track {
       font-family: 'Fira Code', monospace;
-      font-size: clamp(11px, 3vw, 13px);
-      line-height: 1.75;
-      color: #00ff88;
+      font-size: clamp(11px, 3vw, 12.5px);
+      line-height: 1.85;
+      color: rgba(0, 245, 160, 0.72);
       white-space: pre;
-      padding: 16px;
-      animation: scrollCode 22s linear infinite;
+      padding: 14px;
+      animation: scrollCode 24s linear infinite;
     }
 
-    .code-track .kw { color: #ff3864; }
-    .code-track .fn { color: #00d2ff; }
-    .code-track .str { color: #ffb800; }
-    .code-track .cm { color: #a855f7; }
+    .code-track .kw { color: #00d9f5; }
+    .code-track .fn { color: #e2e8f0; }
+    .code-track .str { color: #00f5a0; }
+    .code-track .cm { color: #64748b; }
 
     @keyframes scrollCode {
       0% { transform: translateY(0%); }
       100% { transform: translateY(-50%); }
     }
 
-    /* Main Profile Card — Multi-color Cyber Border */
+    /* Main Translucent Frosted Glass Card */
     .card {
       position: relative;
       z-index: 2;
-      background: linear-gradient(180deg, rgba(10, 14, 18, 0.84) 0%, rgba(6, 6, 8, 0.92) 100%);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: linear-gradient(
+        165deg,
+        rgba(8, 12, 18, 0.52) 0%,
+        rgba(4, 6, 10, 0.62) 100%
+      );
+      backdrop-filter: blur(3.5px);
+      -webkit-backdrop-filter: blur(3.5px);
       border-radius: 28px;
-      padding: clamp(26px, 5vh, 38px) clamp(18px, 5vw, 26px) clamp(20px, 3.5vh, 26px);
+      padding: clamp(24px, 4.2vh, 34px) clamp(18px, 4.5vw, 24px) clamp(18px, 3vh, 24px);
       width: 100%;
-      max-width: 400px;
+      max-width: 376px;
       text-align: center;
-      border: 1.5px solid rgba(0, 210, 255, 0.45);
+      border: 1px solid rgba(0, 245, 160, 0.28);
       box-shadow:
-        0 0 28px rgba(0, 255, 136, 0.16),
-        0 0 50px rgba(0, 210, 255, 0.14),
-        0 24px 54px rgba(0, 0, 0, 0.92);
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+        0 0 36px rgba(0, 217, 245, 0.12),
+        0 20px 50px rgba(0, 0, 0, 0.75);
     }
 
-    /* Gradient Cyber Top Accent Line */
+    /* Sleek Top Light Accent */
     .card::before {
       content: '';
       position: absolute;
-      top: 0;
-      left: 24px;
-      right: 24px;
-      height: 2px;
+      top: -1px;
+      left: 36px;
+      right: 36px;
+      height: 1.5px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #ff3864, #ffb800, #00ff88, #00d2ff, #a855f7);
+      background: linear-gradient(90deg, transparent, #00f5a0, #00d9f5, transparent);
     }
 
-    /* Profile Photo Ring — Multi-color Coding Gradient */
+    /* Profile Photo Ring — Refined Emerald & Cyan */
     .avatar-wrap {
       position: relative;
-      width: clamp(118px, 30vw, 144px);
-      height: clamp(118px, 30vw, 144px);
-      margin: 0 auto clamp(14px, 2.5vh, 20px);
+      width: clamp(108px, 27vw, 130px);
+      height: clamp(108px, 27vw, 130px);
+      margin: 0 auto clamp(12px, 2vh, 18px);
       border-radius: 50%;
-      padding: 4px;
-      background: linear-gradient(135deg, #00ff88, #00d2ff, #a855f7, #ff3864);
+      padding: 3px;
+      background: linear-gradient(135deg, #00f5a0, #00d9f5 60%, rgba(255, 255, 255, 0.35));
       box-shadow:
-        0 0 24px rgba(0, 210, 255, 0.45),
-        0 0 36px rgba(0, 255, 136, 0.25);
+        0 0 22px rgba(0, 245, 160, 0.35),
+        0 0 34px rgba(0, 217, 245, 0.18);
     }
 
     .avatar {
@@ -140,8 +143,8 @@
       object-fit: cover;
       object-position: center 20%;
       display: block;
-      background: #111;
-      border: 3px solid #080a0c;
+      background: #0d1117;
+      border: 2.5px solid #06090e;
     }
 
     /* Instagram Blue Verified Badge */
@@ -149,12 +152,12 @@
       position: absolute;
       bottom: 1px;
       right: 1px;
-      width: clamp(28px, 7.5vw, 34px);
-      height: clamp(28px, 7.5vw, 34px);
+      width: clamp(26px, 7vw, 32px);
+      height: clamp(26px, 7vw, 32px);
       display: flex;
       justify-content: center;
       align-items: center;
-      filter: drop-shadow(0 2px 6px rgba(0, 149, 246, 0.65));
+      filter: drop-shadow(0 2px 6px rgba(0, 149, 246, 0.6));
     }
 
     .verified-badge svg {
@@ -165,98 +168,68 @@
 
     h1 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(21px, 6vw, 25px);
+      font-size: clamp(20px, 5.5vw, 24px);
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
-      margin-bottom: 5px;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+      margin-bottom: 4px;
       line-height: 1.2;
     }
 
     .role {
       font-family: 'Fira Code', monospace;
-      font-size: clamp(13px, 3.6vw, 14.5px);
+      font-size: clamp(12.5px, 3.3vw, 13.5px);
       font-weight: 500;
-      color: #00ff88;
-      margin-bottom: 6px;
-      text-shadow: 0 0 10px rgba(0, 255, 136, 0.35);
+      color: #00f5a0;
+      margin-bottom: 5px;
+      text-shadow: 0 0 12px rgba(0, 245, 160, 0.45);
     }
 
     .subtitle {
       font-family: 'Roboto', sans-serif;
-      font-size: clamp(12.5px, 3.4vw, 14px);
-      color: #c2c2c2;
-      margin-bottom: clamp(18px, 3.2vh, 26px);
+      font-size: clamp(12px, 3.2vw, 13px);
+      color: #cbd5e1;
+      margin-bottom: clamp(16px, 2.8vh, 22px);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
     }
 
     .subtitle .dot {
-      color: #00d2ff;
+      color: #00d9f5;
       margin: 0 6px;
     }
 
     .links {
       display: flex;
       flex-direction: column;
-      gap: clamp(10px, 1.8vh, 14px);
+      gap: clamp(9px, 1.6vh, 12px);
     }
 
-    /* Google Search Bar Pill Shape */
+    /* Translucent Google Search Bar Pill Buttons */
     .link-btn {
       display: flex;
       align-items: center;
       justify-content: space-between;
       text-decoration: none;
       color: #ffffff;
-      padding: 8px 18px 8px 8px;
+      padding: 7px 16px 7px 7px;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1.5px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      background: rgba(10, 15, 22, 0.56);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
       transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    /* Individual Hacker / Coding Accent Borders & Glows */
-    .link-btn.ig {
-      border-color: rgba(255, 56, 100, 0.55);
-      background: rgba(255, 56, 100, 0.07);
-    }
-    .link-btn.ig:hover, .link-btn.ig:active {
-      border-color: #ff3864;
-      background: rgba(255, 56, 100, 0.16);
-      box-shadow: 0 0 18px rgba(255, 56, 100, 0.35);
-      transform: scale(0.985);
-    }
-
-    .link-btn.wa {
-      border-color: rgba(0, 255, 136, 0.55);
-      background: rgba(0, 255, 136, 0.06);
-    }
-    .link-btn.wa:hover, .link-btn.wa:active {
-      border-color: #00ff88;
-      background: rgba(0, 255, 136, 0.15);
-      box-shadow: 0 0 18px rgba(0, 255, 136, 0.35);
-      transform: scale(0.985);
-    }
-
-    .link-btn.li {
-      border-color: rgba(0, 210, 255, 0.55);
-      background: rgba(0, 210, 255, 0.06);
-    }
-    .link-btn.li:hover, .link-btn.li:active {
-      border-color: #00d2ff;
-      background: rgba(0, 210, 255, 0.15);
-      box-shadow: 0 0 18px rgba(0, 210, 255, 0.35);
-      transform: scale(0.985);
-    }
-
-    .link-btn.gh {
-      border-color: rgba(168, 85, 247, 0.55);
-      background: rgba(168, 85, 247, 0.07);
-    }
-    .link-btn.gh:hover, .link-btn.gh:active {
-      border-color: #a855f7;
-      background: rgba(168, 85, 247, 0.16);
-      box-shadow: 0 0 18px rgba(168, 85, 247, 0.35);
+    .link-btn:hover,
+    .link-btn:active {
+      background: rgba(14, 24, 34, 0.72);
+      border-color: rgba(0, 245, 160, 0.65);
+      box-shadow: 0 0 18px rgba(0, 245, 160, 0.22);
       transform: scale(0.985);
     }
 
@@ -270,16 +243,16 @@
 
     /* Original Brand-Colored Circular Icons */
     .icon-box {
-      width: clamp(40px, 10.5vw, 44px);
-      height: clamp(40px, 10.5vw, 44px);
+      width: clamp(38px, 10vw, 42px);
+      height: clamp(38px, 10vw, 42px);
       border-radius: 50%;
       display: flex;
       justify-content: center;
       align-items: center;
-      font-size: clamp(19px, 5vw, 22px);
+      font-size: clamp(18px, 4.8vw, 21px);
       color: #ffffff;
       flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
     }
 
     .icon-box.instagram {
@@ -296,7 +269,7 @@
 
     .icon-box.github {
       background: #181717;
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.28);
     }
 
     .link-text {
@@ -305,55 +278,57 @@
 
     .link-title {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(14.5px, 4vw, 16px);
+      font-size: clamp(14px, 3.8vw, 15.5px);
       font-weight: 700;
       line-height: 1.25;
+      color: #ffffff;
     }
 
     .link-handle {
       font-family: 'Fira Code', monospace;
-      font-size: clamp(11.5px, 3vw, 12.5px);
-      color: #b8b8b8;
-      margin-top: 2px;
+      font-size: clamp(11px, 2.9vw, 12px);
+      color: #cbd5e1;
+      margin-top: 1px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .arrow {
-      color: #b8b8b8;
-      font-size: 14px;
+      color: #94a3b8;
+      font-size: 13px;
       flex-shrink: 0;
       margin-left: 8px;
       transition: transform 0.2s ease, color 0.2s ease;
     }
 
-    .link-btn.ig:hover .arrow { color: #ff3864; transform: translateX(4px); }
-    .link-btn.wa:hover .arrow { color: #00ff88; transform: translateX(4px); }
-    .link-btn.li:hover .arrow { color: #00d2ff; transform: translateX(4px); }
-    .link-btn.gh:hover .arrow { color: #a855f7; transform: translateX(4px); }
+    .link-btn:hover .arrow {
+      color: #00f5a0;
+      transform: translateX(4px);
+    }
 
     footer {
       font-family: 'Fira Code', monospace;
-      margin-top: clamp(18px, 3vh, 26px);
-      padding-top: 14px;
+      margin-top: clamp(16px, 2.6vh, 22px);
+      padding-top: 12px;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 11px;
-      color: #9a9a9a;
+      font-size: 10.5px;
+      color: #cbd5e1;
       line-height: 1.6;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
     }
 
-    footer .heart {
-      color: #ff3864;
-      margin-left: 3px;
+    footer .dot {
+      color: #00d9f5;
+      margin: 0 4px;
     }
   </style>
 </head>
 <body>
-  <!-- Animated Multi-Color Hacking / Coding Rain Canvas -->
+  <!-- Animated Hacking / Coding Rain Canvas -->
   <canvas id="code-bg"></canvas>
 
-  <!-- Animated Scrolling Syntax-Highlighted Automation Code -->
+  <!-- Animated Scrolling Automation Code (Visible Right Through Card) -->
   <div class="scrolling-code" aria-hidden="true">
     <div class="code-track"><span class="cm">@Test(priority = 1)</span>
 <span class="kw">public void</span> <span class="fn">verifySocialLinks</span>() {
@@ -375,7 +350,7 @@
     assertEquals(res.getStatusCode(), 200);
 }
 
-<span class="cm">// Seamless loop</span>
+<span class="cm">// Seamless Loop</span>
 <span class="cm">@Test(priority = 1)</span>
 <span class="kw">public void</span> <span class="fn">verifySocialLinks</span>() {
     WebDriver driver = <span class="kw">new</span> ChromeDriver();
@@ -403,7 +378,7 @@
         <svg viewBox="0 0 24 24" aria-label="Verified">
           <path
             fill="#0095f6"
-            stroke="#080a0c"
+            stroke="#06090e"
             stroke-width="1.2"
             d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484z"
           />
@@ -421,7 +396,7 @@
 
     <div class="links">
       <!-- Instagram -->
-      <a href="https://www.instagram.com/vicky.gophane/" target="_blank" rel="noopener noreferrer" class="link-btn ig">
+      <a href="https://www.instagram.com/vicky.gophane/" target="_blank" rel="noopener noreferrer" class="link-btn">
         <div class="link-left">
           <div class="icon-box instagram">
             <i class="fa-brands fa-instagram"></i>
@@ -435,7 +410,7 @@
       </a>
 
       <!-- WhatsApp -->
-      <a href="https://wa.me/919637306424" target="_blank" rel="noopener noreferrer" class="link-btn wa">
+      <a href="https://wa.me/919637306424" target="_blank" rel="noopener noreferrer" class="link-btn">
         <div class="link-left">
           <div class="icon-box whatsapp">
             <i class="fa-brands fa-whatsapp"></i>
@@ -449,7 +424,7 @@
       </a>
 
       <!-- LinkedIn -->
-      <a href="https://www.linkedin.com/in/vikram-gophane" target="_blank" rel="noopener noreferrer" class="link-btn li">
+      <a href="https://www.linkedin.com/in/vikram-gophane" target="_blank" rel="noopener noreferrer" class="link-btn">
         <div class="link-left">
           <div class="icon-box linkedin">
             <i class="fa-brands fa-linkedin-in"></i>
@@ -463,7 +438,7 @@
       </a>
 
       <!-- GitHub -->
-      <a href="https://github.com/vickygophane" target="_blank" rel="noopener noreferrer" class="link-btn gh">
+      <a href="https://github.com/vickygophane" target="_blank" rel="noopener noreferrer" class="link-btn">
         <div class="link-left">
           <div class="icon-box github">
             <i class="fa-brands fa-github"></i>
@@ -478,24 +453,22 @@
     </div>
 
     <footer>
-      &copy; 2026 Vikram Gophane &bull; Software Test Engineer &bull; Hosted on GitHub Pages <span class="heart"><i class="fa-solid fa-heart"></i></span>
+      &copy; 2026 Vikram Gophane<span class="dot">&bull;</span>Software Test Engineer
     </footer>
   </div>
 
-  <!-- Multi-Color Syntax / Hacking Rain Script -->
+  <!-- Sleek Emerald & Cyan Matrix Rain Script -->
   <script>
     const canvas = document.getElementById('code-bg');
     const ctx = canvas.getContext('2d');
 
     const chars = '01{}[]()<>/=;:+-*&|$#@!ABCDEF';
     const colors = [
-      '#00ff88', // Matrix green
-      '#00d2ff', // Cyan / Blue
-      '#ff3864', // Syntax red
-      '#a855f7', // Purple
-      '#ffb800'  // Amber / Gold
+      'rgba(0, 245, 160, 0.85)', // Emerald green
+      'rgba(0, 217, 245, 0.85)', // Electric cyan
+      'rgba(148, 163, 184, 0.45)' // Subtle slate silver
     ];
-    const fontSize = window.innerWidth < 480 ? 14 : 16;
+    const fontSize = window.innerWidth < 480 ? 14 : 15;
     let columns = 0;
     let drops = [];
     let colColors = [];
@@ -509,7 +482,7 @@
     }
 
     function draw() {
-      ctx.fillStyle = 'rgba(3, 3, 3, 0.14)';
+      ctx.fillStyle = 'rgba(3, 5, 7, 0.1)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       ctx.font = fontSize + 'px "Fira Code", monospace';
@@ -529,7 +502,7 @@
 
     resize();
     window.addEventListener('resize', resize);
-    setInterval(draw, 45);
+    setInterval(draw, 48);
   </script>
 </body>
 </html>
