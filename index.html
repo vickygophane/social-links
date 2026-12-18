@@ -307,6 +307,104 @@
       transform: translateX(4px);
     }
 
+    /* Featured Project Divider */
+    .featured-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: clamp(14px, 2.2vh, 18px) 0 clamp(10px, 1.6vh, 12px);
+      font-family: 'Fira Code', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245, 215, 142, 0.85);
+    }
+
+    .featured-divider::before,
+    .featured-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.5), transparent);
+    }
+
+    /* Animated Gold New Year Wishes Pill */
+    .link-btn.newyear {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(32, 24, 10, 0.82), rgba(14, 12, 8, 0.88));
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      animation: goldGlow 2.8s ease-in-out infinite;
+    }
+
+    .link-btn.newyear::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 244, 200, 0.22) 50%,
+        transparent 100%
+      );
+      animation: sweepShine 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes goldGlow {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(212, 175, 55, 0.25), inset 0 1px 0 rgba(255, 240, 190, 0.15);
+        border-color: rgba(212, 175, 55, 0.55);
+      }
+      50% {
+        box-shadow: 0 0 24px rgba(245, 215, 142, 0.5), inset 0 1px 0 rgba(255, 240, 190, 0.35);
+        border-color: rgba(255, 232, 155, 0.9);
+      }
+    }
+
+    @keyframes sweepShine {
+      0% { left: -100%; }
+      55%, 100% { left: 160%; }
+    }
+
+    .icon-box.newyear {
+      background: linear-gradient(135deg, #f9e29c 0%, #d4af37 55%, #8f6919 100%);
+      color: #1c1304;
+      animation: sparklePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes sparklePulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.08) rotate(12deg); }
+    }
+
+    .link-btn.newyear .link-title {
+      background: linear-gradient(90deg, #fff8e1, #f5d78e, #ffffff, #d4af37);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldText 3.8s linear infinite;
+    }
+
+    @keyframes goldText {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .link-btn.newyear .arrow {
+      color: #f5d78e;
+      animation: arrowNudge 1.6s ease-in-out infinite;
+    }
+
+    @keyframes arrowNudge {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(4px); }
+    }
+
     footer {
       font-family: 'Fira Code', monospace;
       margin-top: clamp(16px, 2.6vh, 22px);
@@ -451,6 +549,21 @@
         <i class="fa-solid fa-arrow-right arrow"></i>
       </a>
     </div>
+
+    <!-- Featured Project Divider & Animated Button -->
+    <div class="featured-divider">Featured Project</div>
+
+    <a href="https://vickygophane.github.io/new-year-wishes" target="_blank" rel="noopener noreferrer" class="link-btn newyear">
+      <div class="link-left">
+        <div class="icon-box newyear">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <div class="link-text">
+          <div class="link-title">Happy New Year Wishes</div>
+        </div>
+      </div>
+      <i class="fa-solid fa-arrow-right arrow"></i>
+    </a>
 
     <footer>
       &copy; 2026 Vikram Gophane<span class="dot">&bull;</span>Software Test Engineer
